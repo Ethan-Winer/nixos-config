@@ -84,7 +84,7 @@ in {
         readest
         libreoffice-qt
         davinci-resolve
-        google-chrome
+        # google-chrome
         unzip
         gnome-clocks
         gnome-disk-utility
