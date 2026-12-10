@@ -2,9 +2,9 @@
   description = "nixos config flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    catppuccin.url = "github:catppuccin/nix/release-26.05";
+    catppuccin.url = "github:catppuccin/nix/release-26.11";
     noctalia = {
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -15,7 +15,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -27,7 +27,6 @@
       specialArgs = { inherit inputs; };
       modules = [
         ./hosts/desktop/configuration.nix
-        catppuccin.nixosModules.catppuccin
         home-manager.nixosModules.home-manager
         musnix.nixosModules.musnix
         {
@@ -51,7 +50,6 @@
       specialArgs = { inherit inputs; };
       modules = [
         ./hosts/laptop/configuration.nix
-        catppuccin.nixosModules.catppuccin
         home-manager.nixosModules.home-manager
         musnix.nixosModules.musnix
         {

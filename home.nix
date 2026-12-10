@@ -14,7 +14,6 @@ in {
     programs.fish.enable = true;
 	programs.alacritty.enable = true;
 	programs.vesktop.enable = true;
-    # programs.noctalia.enable = true;
 
     programs.firefox = {
         enable = true;
@@ -83,7 +82,7 @@ in {
         yt-dlp
         btop
         readest
-        libreoffice-qt-fresh
+        libreoffice-qt
         davinci-resolve
         google-chrome
         unzip
@@ -94,6 +93,8 @@ in {
         musescore
         strawberry
         pkgs-unstable.osu-lazer-bin
+        picard
+
         
         quickemu
         nautilus
@@ -105,14 +106,7 @@ in {
         cava
         asciiquarium
 
-        # noctalia-shell
-        # noctalia
-
-        #coding
-        jetbrains.rider
         gh
-        # nodejs_26
-        # dotnet-sdk_10
         penpot-desktop
         python315
 
@@ -141,6 +135,7 @@ in {
 
     catppuccin = {
         enable = true;
+        autoEnable = true;
         flavor = "${flavor}";
         accent = "${accent}";
         alacritty.enable = false;
@@ -172,6 +167,7 @@ in {
 
     # Cursor
     home.pointerCursor = {
+        enable = true;
         gtk.enable = true;
         package = pkgs.catppuccin-cursors.mochaDark;
         name = "catppuccin-mocha-dark-cursors";

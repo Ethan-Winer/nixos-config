@@ -648,7 +648,13 @@ window-rule {
 
 window-rule {
     match app-id="qemu"
+    open-maximized true
     open-fullscreen true
+}
+
+window-rule {
+    match title=r#"^QEMU \(windows-10\)$"#
+    open-maximized true
 }
 
 prefer-no-csd
@@ -663,6 +669,13 @@ output "DP-2" {
 
 switch-events {
     lid-close { spawn "noctalia" "msg" "session" "lock"; }
+}
+
+//stops steam notification froom pulling focus
+window-rule { 
+    match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"# 
+    default-floating-position x=0 y=0 relative-to="bottom-right" 
+    open-focused false 
 }
 
 // noctalia stuff
