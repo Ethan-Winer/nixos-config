@@ -11,9 +11,6 @@ in {
     home.username = "ethan";
     home.homeDirectory = "/home/ethan";
 
-    programs.fish.enable = true;
-	programs.alacritty.enable = true;
-	programs.vesktop.enable = true;
 
     programs.firefox = {
         enable = true;
@@ -76,41 +73,50 @@ in {
         };
     };
 
+    programs.noctalia = {
+        enable = true;
+        settings = builtins.fromTOML (builtins.readFile ./configs/noctalia/settings.toml);
+    };
+
+    programs.fish.enable = true;
+	programs.alacritty.enable = true;
+	programs.vesktop.enable = true;
 
     home.packages = with pkgs; [
+
+        
+        # Command Line Apps & Utilities
         playerctl
         yt-dlp
         btop
-        readest
-        libreoffice-qt
-        davinci-resolve
-        # google-chrome
         unzip
-        gnome-clocks
-        gnome-disk-utility
-        android-tools
-        nicotine-plus
-        musescore
-        strawberry
-        pkgs-unstable.osu-lazer-bin
-        picard
-
-        
         quickemu
-        nautilus
-        imv
         ffmpeg
-        celluloid
-        gnome-text-editor
-
         cava
         asciiquarium
 
+        # Desktop Apps
+        gnome-clocks
+        gnome-disk-utility
+        gnome-text-editor
+        celluloid
+        imv
+        nautilus
+        calibre
+        picard
+        nicotine-plus
+        strawberry
+        davinci-resolve
+        libreoffice-qt
+
+        # Coding
+        python315
+        rider
         gh
         penpot-desktop
-        python315
+        android-tools
 
-        #3D Printing
+        # 3D Printing
         freecad
         orca-slicer
 
@@ -120,18 +126,14 @@ in {
         yabridgectl
         reaper
 
-
-        pkgs.libsForQt5.qtstyleplugin-kvantum
-        pkgs.kdePackages.qtstyleplugin-kvantum
+        # Theming
+        libsForQt5.qtstyleplugin-kvantum
+        kdePackages.qtstyleplugin-kvantum
         kdePackages.qt6ct
         kdePackages.kde-cli-tools
         catppuccin-qt5ct
     ];
 
-    programs.noctalia = {
-        enable = true;
-        settings = builtins.fromTOML (builtins.readFile ./configs/noctalia/settings.toml);
-    };
 
     catppuccin = {
         enable = true;
@@ -165,7 +167,6 @@ in {
         };
     };
 
-    # Cursor
     home.pointerCursor = {
         enable = true;
         gtk.enable = true;

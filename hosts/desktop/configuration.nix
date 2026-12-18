@@ -111,7 +111,12 @@
 
 
   # Packages
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config = {
+    allowUnfree = true;
+    permittedInsecurePackages = [
+      "rider-2026.2.4"
+    ];
+  };
   
   programs.niri.enable = true;
   
