@@ -1,3 +1,8 @@
+[backdrop]
+blur_intensity = 0.19999999552965164
+enabled = true
+tint_intensity = 0.4999999888241291
+
 [bar.default]
 background_opacity = 0.74999998323619366
 center = [ "media" ]
@@ -39,7 +44,7 @@ widget_order = [ "lockscreen-login-box@DP-2" ]
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -54,6 +59,9 @@ widget_order = [ "lockscreen-login-box@DP-2" ]
         show_unlock_hint = true
         show_weather = true
 
+[osd.kinds]
+media = false
+
 [theme]
 builtin = "Catppuccin"
 community_palette = "Catppuccin Mocha Lavender"
@@ -63,23 +71,33 @@ wallpaper_scheme = "m3-content"
 
 [wallpaper]
 directory = "/home/ethan/nixos-config/wallpapers"
+transition = [ "fade" ]
 
     [wallpaper.automation]
     enabled = true
     interval_seconds = 3600
 
     [wallpaper.default]
-    path = "/home/ethan/nixos-config/wallpapers/dominik-mayer-24.jpg"
+    path = "/home/ethan/nixos-config/wallpapers/ravechol.jpg"
 
     [wallpaper.last]
-    path = "/home/ethan/nixos-config/wallpapers/dominik-mayer-24.jpg"
+    path = "/home/ethan/nixos-config/wallpapers/ravechol.jpg"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/ethan/nixos-config/wallpapers/dominik-mayer-24.jpg"
+    path = "/home/ethan/nixos-config/wallpapers/ravechol.jpg"
 
     [[wallpaper.favorite]]
+    community_palette = "Catppuccin Mocha Lavender"
+    palette_source = "community"
     path = "/home/ethan/nixos-config/wallpapers/dominik-mayer-24.jpg"
-    theme_mode = "auto"
+    theme_mode = "dark"
+
+[widget.media]
+capsule = false
+hide_album_art = true
+hide_when_no_media = true
+max_length = 400
+title_scroll = "on_hover"
 
 [widget.network]
 show_label = false
