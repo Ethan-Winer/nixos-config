@@ -110,3 +110,6 @@ show_label = false
 
 [widget.workspaces]
 show_labels = false
+
+[shell.greeter_sync]
+auto_sync = true

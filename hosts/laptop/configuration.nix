@@ -36,13 +36,36 @@
   };
 
   services = {
-    displayManager.gdm.enable = true;
-        # USB stuff
+    # USB stuff
     dbus.enable = true;
     udisks2.enable = true;
     gvfs.enable = true;
     devmon.enable = true;
     udev.packages = [ pkgs.libmtp ];
+  };
+
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    passwordlessSyncUsers = [
+      "ethan"
+    ];
+
+    cursorTheme = {
+      package = pkgs.catppuccin-cursors.mochaDark;
+      name = "catppuccin-mocha-dark-cursors";
+    };
+
+    settings = {
+      cursor.size = 24;
+      appearance = {
+        hide_logo = true;
+        scheme_selector_position = "hidden";
+        wallpaper = {
+          tint = 0.5;
+          blur = 0.2;
+        };
+      };
+    };
   };
 
   # Audio
@@ -59,6 +82,7 @@
     kernel.realtime = true;
     rtirq.enable = true;
   };
+
 
   # Networking
   networking.hostName = "laptop";
@@ -110,12 +134,14 @@
   programs.steam.gamescopeSession.enable = true;
   programs.gamemode.enable = true;
   
+
   programs.fish = {
     enable = true;
     interactiveShellInit = ''
       set fish_greeting # Disable greeting
     '';
   };
+
 
   # Fonts
   fonts =  {
