@@ -6,6 +6,7 @@ in {
     imports = [
         inputs.catppuccin.homeModules.catppuccin
         inputs.noctalia.homeModules.default
+        inputs.luciole.homeModules.default
     ];
 
     home.username = "ethan";
@@ -81,6 +82,7 @@ in {
     programs.fish.enable = true;
 	programs.alacritty.enable = true;
 	programs.vesktop.enable = true;
+    programs.luciole.enable = true;
 
     home.packages = with pkgs; [
 
@@ -101,7 +103,6 @@ in {
         gnome-text-editor
         celluloid
         imv
-        nautilus
         calibre
         picard
         nicotine-plus

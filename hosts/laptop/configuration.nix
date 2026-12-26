@@ -44,6 +44,7 @@
     udev.packages = [ pkgs.libmtp ];
   };
 
+  # Greeter
   services.displayManager.noctalia-greeter = {
     enable = true;
     passwordlessSyncUsers = [
@@ -74,7 +75,6 @@
     enable = true;
     alsa.enable = true;
     alsa.support32Bit = true;
-    # jack.enable = true;
   };
   
   musnix = {

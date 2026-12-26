@@ -9,15 +9,15 @@
   
   # Bootloader.
   boot.loader = {
-	efi.canTouchEfiVariables = true;
-	systemd-boot.enable = false;
-	grub = {
-		enable = true;
-		efiSupport = true;
-		device = "nodev";
-		useOSProber = true;
-	};
-};
+    efi.canTouchEfiVariables = true;
+    systemd-boot.enable = false;
+    grub = {
+      enable = true;
+      efiSupport = true;
+      device = "nodev";
+      useOSProber = true;
+    };
+  };
 
 
   # Graphics
@@ -45,9 +45,7 @@
     config.common.default = [ "gnome" ];
   };
 
-  #  Services
   services = {
-    displayManager.gdm.enable = true;
     # USB stuff
     dbus.enable = true;
     udisks2.enable = true;
@@ -56,13 +54,37 @@
     udev.packages = [ pkgs.libmtp ];
   };
 
+  # Greeter
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    passwordlessSyncUsers = [
+      "ethan"
+    ];
+
+    cursorTheme = {
+      package = pkgs.catppuccin-cursors.mochaDark;
+      name = "catppuccin-mocha-dark-cursors";
+    };
+
+    settings = {
+      cursor.size = 24;
+      appearance = {
+        hide_logo = true;
+        scheme_selector_position = "hidden";
+        wallpaper = {
+          tint = 0.5;
+          blur = 0.2;
+        };
+      };
+    };
+  };
+
   # Audio
   security.rtkit.enable = true;
   services.pipewire = { 
     enable = true;
     alsa.enable = true;
     alsa.support32Bit = true;
-    # jack.enable = true;
   };
   
   musnix = {

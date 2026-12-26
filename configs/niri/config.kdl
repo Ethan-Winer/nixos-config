@@ -637,6 +637,7 @@ binds {
     Ctrl+Alt+Delete { spawn "noctalia" "msg" "panel-toggle" "session"; }
     Mod+B { spawn "firefox"; }
     Mod+S { spawn "strawberry"; }
+    Mod+E { spawn "luciole"; }
 }
 
 //My changes
